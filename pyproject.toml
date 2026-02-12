@@ -1,0 +1,28 @@
+[project]
+name = "selenium-framework"
+version = "0.1.0"
+description = "Selenium automation framework using Pytest"
+readme = "README.md"
+requires-python = ">=3.12"
+
+dependencies = [
+    "pytest==9.0.2",
+    "selenium==4.40.0"
+]
+
+[tool.pytest.ini_options]
+log_cli = true
+log_cli_level = "INFO"
+log_file = "logs/pytest.log"
+log_file_level = "INFO"
+addopts = "-v"
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+markers = [
+    "smoke: critical validation tests",
+    "ui: UI element tests",
+    "navigation: navigation related tests",
+    "structure: page structure validation tests",
+    "saucetest: tests for Sauce Labs integration"
+]
+
